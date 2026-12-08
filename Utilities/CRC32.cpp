@@ -18,9 +18,7 @@ extern const uint32_t Crc32Lookup[MaxSlice][256];
 // define endianess and some integer data types
 #if defined(_MSC_VER) || defined(__MINGW32__) || defined(__aarch64__)
 	// Windows always little endian
-	#ifndef __BYTE_ORDER
-		#define __BYTE_ORDER __LITTLE_ENDIAN
-	#endif
+#define __BYTE_ORDER __LITTLE_ENDIAN
 #else
 	// defines __BYTE_ORDER as __LITTLE_ENDIAN or __BIG_ENDIAN
 #if defined(__APPLE__) || defined(HAVE_LIBNX)
@@ -32,9 +30,9 @@ extern const uint32_t Crc32Lookup[MaxSlice][256];
 #endif
 #endif
 
-#ifndef __BYTE_ORDER
-	//Default to little endian when the symbol is not defined
-	#define __BYTE_ORDER __LITTLE_ENDIAN
+#if !defined(__BYTE_ORDER)
+//Default to little endian when the symbol is not defined
+#define __BYTE_ORDER __LITTLE_ENDIAN
 #endif
 
 uint32_t CRC32::GetCRC(uint8_t* buffer, std::streamoff length)
