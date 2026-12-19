@@ -18,7 +18,7 @@ using System.Text.RegularExpressions;
 
 namespace Mesen.ViewModels
 {
-	public partial class MainMenuViewModel : DisposableViewModel
+	public partial class MainMenuViewModel : ViewModelBase
 	{
 		public MainWindowViewModel MainWindow { get; set; }
 
@@ -48,12 +48,6 @@ namespace Mesen.ViewModels
 		public MainMenuViewModel(MainWindowViewModel windowModel)
 		{
 			MainWindow = windowModel;
-		}
-		
-		protected override void DisposeView()
-		{
-			base.DisposeView();
-			_fileWatcher?.Dispose();
 		}
 
 		private void OpenConfig(MainWindow wnd, ConfigWindowTab tab)
