@@ -44,6 +44,8 @@ namespace Mesen
 					new PreferencesConfig().InitializeFontDefaults();
 					desktop.MainWindow = new SetupWizardWindow();
 				} else {
+					InitializeFonts();
+
 					//Test if the core can be loaded, and display an error message popup if not
 					try {
 						EmuApi.TestDll();
@@ -68,11 +70,19 @@ namespace Mesen
 						//Something broke when trying to load the main window, the settings file might be invalid/broken, try to reset them
 						Configuration.BackupSettings(ConfigManager.ConfigFile);
 						ConfigManager.ResetSettings(false);
+						InitializeFonts();
 						desktop.MainWindow = new MainWindow();
 					}
 				}
 			}
 			base.OnFrameworkInitializationCompleted();
+		}
+
+		private static void InitializeFonts()
+		{
+			ConfigManager.Config.InitializeFontDefaults();
+			ConfigManager.Config.Preferences.ApplyFontOptions();
+			ConfigManager.Config.Debug.Fonts.ApplyConfig();
 		}
 	}
 }
