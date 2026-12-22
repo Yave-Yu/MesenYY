@@ -81,22 +81,15 @@ private:
 
 	uint16_t* _modRegLut8[4] = { &_state.AX, &_state.CX, &_state.DX, &_state.BX };
 	uint16_t* _modSegLut16[4] = { &_state.ES, &_state.CS, &_state.SS, &_state.DS };
-	uint16_t* _modRegLut16[8] = {
-		&_state.AX,
-		&_state.CX,
-		&_state.DX,
-		&_state.BX,
-		&_state.SP,
-		&_state.BP,
-		&_state.SI,
-		&_state.DI
-	};
+	uint16_t* _modRegLut16[8] = { &_state.AX, &_state.CX, &_state.DX, &_state.BX, &_state.SP, &_state.BP, &_state.SI, &_state.DI };
 
 	//Used to re-fill prefetch buffer with last opcode when REP prefix is used
 	uint8_t _opCode = 0;
 
+	//The 8x8 and 16x16 multipliers store separate internal carry/overflow flags
 	//Divisions/AAM set carry/overflow to the last carry/overflow produced by the previous MUL operation
 	bool _mulOverflow = false;
+	bool _mulOverflow16 = false;
 
 	template<typename T> __forceinline T ReadPort(uint16_t port);
 	template<typename T> __forceinline void WritePort(uint16_t port, T value);
