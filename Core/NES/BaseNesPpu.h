@@ -74,7 +74,7 @@ protected:
 	bool _preventVblFlag = false;
 	bool _writeToggle = false; //not used in rendering
 	//160
-	NesSpriteInfo* _lastSprite = nullptr; //used by HD ppu
+	Emulator* _emu = nullptr;
 	NesConsole* _console = nullptr;
 	//176
 	PpuControlFlags _control = {}; // 8 bytes
@@ -98,7 +98,6 @@ protected:
 	uint8_t _dotSkipped = 0;
 	bool _processSprites = false;
 
-	Emulator* _emu = nullptr;
 	EmuSettings* _settings = nullptr;
 	uint16_t* _outputBuffers[2] = {};
 
