@@ -178,11 +178,11 @@ int16_t NesSoundMixer::GetOutputVolume(bool forRightChannel)
 	double tndVolume = 798950.0 / (1.0 / (tndOutput / 22638.0) + 100.0); //159.79 formula
 
 	return (int16_t)(squareVolume + tndVolume +
-		GetChannelOutput(AudioChannel::FDS, forRightChannel) * 20 +
-		GetChannelOutput(AudioChannel::MMC5, forRightChannel) * 14 +
-		GetChannelOutput(AudioChannel::Namco163, forRightChannel) * 20 +
-		GetChannelOutput(AudioChannel::Sunsoft5B, forRightChannel) * 15 +
-		GetChannelOutput(AudioChannel::VRC6, forRightChannel) * 4 +
+		GetChannelOutput(AudioChannel::FDS, forRightChannel) +
+		GetChannelOutput(AudioChannel::MMC5, forRightChannel) +
+		GetChannelOutput(AudioChannel::Namco163, forRightChannel) +
+		GetChannelOutput(AudioChannel::Sunsoft5B, forRightChannel) +
+		GetChannelOutput(AudioChannel::VRC6, forRightChannel) +
 		GetChannelOutput(AudioChannel::VRC7, forRightChannel));
 }
 
