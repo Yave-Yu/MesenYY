@@ -166,6 +166,7 @@ jobs:
       matrix:
         compiler: [clang_aot]
         platform: [
+          {os: macos-15-intel, arch: x64},
           {os: macos-15, arch: arm64}
         ]
         include:
