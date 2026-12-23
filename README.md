@@ -1,6 +1,6 @@
 # Mesen
 
-Mesen is a multi-system emulator (NES, SNES, Game Boy, Game Boy Advance, PC Engine, SMS/Game Gear, WonderSwan), and MesenYY is a fork, update when I have interest. For difference, see [FEATURES](FEATURES.md).
+Mesen is a multi-system emulator (NES, SNES, Game Boy, Game Boy Advance, PC Engine, SMS/Game Gear, WonderSwan), and MesenYY is a fork, update when I have interest. For highlight, see [FEATURES](FEATURES.md).
 
 Linux and macOS version requires SDL2. Even though here has releases (Windows version only), still recommended you download latest development build below, get fixes and changes faster.
 
