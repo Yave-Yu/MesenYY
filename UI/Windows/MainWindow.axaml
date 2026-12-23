@@ -53,7 +53,6 @@
 			<Panel DataContext="{Binding SoftwareRenderer}" IsVisible="{Binding DataContext.IsSoftwareRendererVisible, ElementName=root}">
 				<c:SoftwareRendererView
 					Name="SoftwareRenderer"
-					DataContext="{Binding SoftwareRenderer}"
 					Width="{Binding Width}"
 					Height="{Binding Height}"
 				/>
