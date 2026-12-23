@@ -141,7 +141,7 @@ void SoundMixer::PlayAudioBuffer(int16_t* samples, uint32_t sampleCount, uint32_
 
 	//Increase quieter volume of some console
 	for(uint32_t i = 0; i < count * 2; i++) {
-		out[i] = (int32_t)(out[i] * GetGainRate() * masterVolume / 100);
+		out[i] = (int16_t)std::clamp<int32_t>((int32_t)(out[i] * GetGainRate() * masterVolume / 100), INT16_MIN, INT16_MAX);
 	}
 
 	RewindManager* rewindManager = _emu->GetRewindManager();

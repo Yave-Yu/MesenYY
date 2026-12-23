@@ -177,13 +177,15 @@ int16_t NesSoundMixer::GetOutputVolume(bool forRightChannel)
 		479400.0 / (8128.0 / squareOutput + 75.0); //95.88 formula
 	double tndVolume = 798950.0 / (1.0 / (tndOutput / 22638.0) + 100.0); //159.79 formula
 
-	return (int16_t)(squareVolume + tndVolume +
+	double output = squareVolume + tndVolume +
 		GetChannelOutput(AudioChannel::FDS, forRightChannel) +
 		GetChannelOutput(AudioChannel::MMC5, forRightChannel) +
 		GetChannelOutput(AudioChannel::Namco163, forRightChannel) +
 		GetChannelOutput(AudioChannel::Sunsoft5B, forRightChannel) +
 		GetChannelOutput(AudioChannel::VRC6, forRightChannel) +
-		GetChannelOutput(AudioChannel::VRC7, forRightChannel));
+		GetChannelOutput(AudioChannel::VRC7, forRightChannel);
+
+	return (int16_t)std::clamp<int32_t>((int32_t)output * 4, INT16_MIN, INT16_MAX);
 }
 
 void NesSoundMixer::AddDelta(AudioChannel channel, uint32_t time, int16_t delta)
@@ -210,12 +212,12 @@ void NesSoundMixer::EndFrame(uint32_t time)
 			_currentOutput[j] += _channelOutput[j][stamp];
 		}
 
-		int16_t currentOutput = GetOutputVolume(false) * 4;
+		int16_t currentOutput = GetOutputVolume(false);
 		blip_add_delta(_blipBufLeft, stamp, (int)(currentOutput - _previousOutputLeft));
 		_previousOutputLeft = currentOutput;
 
 		if(_hasPanning) {
-			currentOutput = GetOutputVolume(true) * 4;
+			currentOutput = GetOutputVolume(true);
 			blip_add_delta(_blipBufRight, stamp, (int)(currentOutput - _previousOutputRight));
 			_previousOutputRight = currentOutput;
 		}

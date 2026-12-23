@@ -15,7 +15,7 @@
 			<Control ID="chkMuteSoundInBackground">后台运行时静音</Control>
 			<Control ID="chkReduceSoundInBackground">后台运行时降低音量</Control>
 			<Control ID="chkReduceSoundInFastForward">快进/倒带时降低音量</Control>
-			<Control ID="lblVolumeReduction">音量降低（%）</Control>
+			<Control ID="lblVolumeReduction">音量降低：</Control>
 			<Control ID="lblVolumeReductionSettings">音量降低设置</Control>
 			<Control ID="chkEnableAudio">启用音频</Control>
 			<Control ID="lblSampleRate">采样率：</Control>
@@ -1051,7 +1051,11 @@
 			<Control ID="btnOK">保存文件</Control>
 			<Control ID="btnCancel">取消</Control>
 		</Form>
-		
+
+		<Form ID="VolumeSlider">
+			<Control ID="lblVolumeWarning">超过100%可能会导致音量大的游戏爆音。</Control>
+		</Form>
+
 		<Form ID="CheckBoxWarning">
 			<Control ID="Hint">（不推荐）</Control>
 		</Form>
@@ -1221,7 +1225,6 @@
 
 		<Form ID="HistoryViewerWindow">
 			<Control ID="wndTitle">回放查看器</Control>
-			<Control ID="lblVolume">分卷</Control>
 
 			<Control ID="mnuFile">文件</Control>
 			<Control ID="mnuOptions">设置</Control>
