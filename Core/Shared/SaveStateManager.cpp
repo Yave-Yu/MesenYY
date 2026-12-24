@@ -30,7 +30,7 @@ string SaveStateManager::GetStateFilepath(int stateIndex)
 
 	string folder = FolderUtilities::GetSaveStateFolder();
 	string ext = FolderUtilities::GetExtension(romFile);
-	string filename = FolderUtilities::GetFilename(romFile, false) + "_" + std::to_string(stateIndex) + ext + ".mss";
+	string filename = FolderUtilities::GetFilename(romFile, false) + "_" + std::to_string(stateIndex) + ".mss";
 	string path = FolderUtilities::CombinePath(FolderUtilities::CombinePath(folder, RomInfo::GetConsoleName(ext)), filename);
 	if(!((VirtualFile)path).IsValid()) {
 		string oldPath = FolderUtilities::CombinePath(folder, FolderUtilities::GetFilename(romFile, false) + "_" + std::to_string(stateIndex) + ".mss");

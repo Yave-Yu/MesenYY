@@ -63,7 +63,7 @@ namespace Mesen.Utilities
 		{
 			string romExt = Path.GetExtension(romInfo.GetRomName(true));
 			string slotName = romInfo.GetRomName(false) + "_" + slot;
-			string path = Path.Combine(ConfigManager.SaveStateFolder, GetConsoleName(romExt), slotName + romExt + "." + FileDialogHelper.MesenSaveStateExt);
+			string path = Path.Combine(ConfigManager.SaveStateFolder, GetConsoleName(romExt), slotName + "." + FileDialogHelper.MesenSaveStateExt);
 			if(!File.Exists(path)) {
 				string oldPath = Path.Combine(ConfigManager.SaveStateFolder, slotName + "." + FileDialogHelper.MesenSaveStateExt);
 				if(File.Exists(oldPath)) {
