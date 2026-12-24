@@ -162,14 +162,14 @@ void Gameboy::RunSgb(uint64_t runUntilClock)
 void Gameboy::LoadBattery()
 {
 	if(_hasBattery) {
-		_emu->GetBatteryManager()->LoadBattery("Gameboy", IsPrimaryConsole() ? ".sav" : ".p2.sav", _cartRam, _cartRamSize);
+		_emu->GetBatteryManager()->LoadBattery(IsPrimaryConsole() ? ".sav" : ".p2.sav", _cartRam, _cartRamSize);
 	}
 }
 
 void Gameboy::SaveBattery()
 {
 	if(_hasBattery) {
-		_emu->GetBatteryManager()->SaveBattery("Gameboy", IsPrimaryConsole() ? ".sav" : ".p2.sav", _cartRam, _cartRamSize);
+		_emu->GetBatteryManager()->SaveBattery(IsPrimaryConsole() ? ".sav" : ".p2.sav", _cartRam, _cartRamSize);
 	}
 	_cart->SaveBattery();
 

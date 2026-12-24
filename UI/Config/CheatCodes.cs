@@ -11,7 +11,7 @@ namespace Mesen.Config
 {
 	public class CheatCodes
 	{
-		private static string FilePath { get { return Path.Combine(ConfigManager.CheatFolder, EmuApi.GetRomInfo().GetRomName() + ".json"); } }
+		private static string FilePath { get { return FolderHelper.GetGameFilePath(ConfigManager.CheatFolder, EmuApi.GetRomInfo(), ".json"); } }
 
 		public List<CheatCode> Cheats { get; set; } = new List<CheatCode>();
 

@@ -66,7 +66,12 @@ void FolderUtilities::SetFolderOverrides(string saveFolder, string saveStateFold
 	_firmwareFolderOverride = firmwareFolder;
 }
 
-string FolderUtilities::GetSaveFolder(string console)
+bool FolderUtilities::HasSaveFolderOverride()
+{
+	return !_saveFolderOverride.empty();
+}
+
+string FolderUtilities::GetSaveFolder()
 {
 	string folder;
 	if(_saveFolderOverride.empty()) {
@@ -74,13 +79,7 @@ string FolderUtilities::GetSaveFolder(string console)
 	} else {
 		folder = _saveFolderOverride;
 	}
-	
-	//Create root save folder first
 	CreateFolder(folder);
-	//Then create separate save folder
-	folder += "\\" + console;
-	CreateFolder(folder);
-	
 	return folder;
 }
 
@@ -233,10 +232,21 @@ string FolderUtilities::GetFolderName(string filepath)
 
 string FolderUtilities::CombinePath(string folder, string filename)
 {
-	//Windows supports forward slashes for paths, too.  And fs::u8path is abnormally slow.
+	//Windows supports forward slashes for paths, too.  And fs::u8path is abnormally slow
 	if(folder[folder.length() - 1] != '/') {
 		return folder + "/" + filename;
 	} else {
 		return folder + filename;
 	}
+}
+
+bool FolderUtilities::RenamePath(string src, string dst)
+{
+	std::error_code errorCode;
+	fs::path dstPath = fs::u8path(dst);
+	if(dstPath.has_parent_path()) {
+		fs::create_directories(dstPath.parent_path(), errorCode);
+	}
+	fs::rename(fs::u8path(src), dstPath, errorCode);
+	return !errorCode;
 }

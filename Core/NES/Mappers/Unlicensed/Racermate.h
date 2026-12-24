@@ -58,26 +58,26 @@ protected:
 	void LoadBattery() override
 	{
 		if(HasBattery() && _saveRamSize > 0) {
-			_emu->GetBatteryManager()->LoadBattery("NES", ".sav", _saveRam, _saveRamSize);
+			_emu->GetBatteryManager()->LoadBattery(".sav", _saveRam, _saveRamSize);
 		}
 
 		if(_hasChrBattery && _saveChrRamSize > 0) {
-			_emu->GetBatteryManager()->LoadBattery("NES", ".chr.sav", _chrRam + (_chrRamSize - _saveChrRamSize), _saveChrRamSize);
+			_emu->GetBatteryManager()->LoadBattery(".chr.sav", _chrRam + (_chrRamSize - _saveChrRamSize), _saveChrRamSize);
 		} else if(_hasChrBattery) {
-			_emu->GetBatteryManager()->LoadBattery("NES", ".chr.sav", _chrRam + (_chrRamSize / 2), _chrRamSize / 2);
+			_emu->GetBatteryManager()->LoadBattery(".chr.sav", _chrRam + (_chrRamSize / 2), _chrRamSize / 2);
 		}
 	}
 
 	void SaveBattery() override
 	{
 		if(HasBattery() && _saveRamSize > 0) {
-			_emu->GetBatteryManager()->LoadBattery("NES", ".sav", _saveRam, _saveRamSize);
+			_emu->GetBatteryManager()->SaveBattery(".sav", _saveRam, _saveRamSize);
 		}
 
 		if(_hasChrBattery && _saveChrRamSize > 0) {
-			_emu->GetBatteryManager()->SaveBattery("NES", ".chr.sav", _chrRam + (_chrRamSize - _saveChrRamSize), _saveChrRamSize);
+			_emu->GetBatteryManager()->SaveBattery(".chr.sav", _chrRam + (_chrRamSize - _saveChrRamSize), _saveChrRamSize);
 		} else if(_hasChrBattery) {
-			_emu->GetBatteryManager()->SaveBattery("NES", ".chr.sav", _chrRam + (_chrRamSize / 2), _chrRamSize / 2);
+			_emu->GetBatteryManager()->SaveBattery(".chr.sav", _chrRam + (_chrRamSize / 2), _chrRamSize / 2);
 		}
 	}
 };

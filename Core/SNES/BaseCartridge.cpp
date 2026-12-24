@@ -384,7 +384,7 @@ CartFlags::CartFlags BaseCartridge::GetCartFlags()
 void BaseCartridge::LoadBattery()
 {
 	if(_saveRamSize > 0) {
-		_emu->GetBatteryManager()->LoadBattery("SNES", ".srm", _saveRam, _saveRamSize);
+		_emu->GetBatteryManager()->LoadBattery(".srm", _saveRam, _saveRamSize);
 	}
 
 	if(_coprocessor && _hasBattery) {
@@ -399,7 +399,7 @@ void BaseCartridge::LoadBattery()
 void BaseCartridge::SaveBattery()
 {
 	if(_saveRamSize > 0) {
-		_emu->GetBatteryManager()->SaveBattery("SNES", ".srm", _saveRam, _saveRamSize);
+		_emu->GetBatteryManager()->SaveBattery(".srm", _saveRam, _saveRamSize);
 	}
 
 	if(_coprocessor && _hasBattery) {
@@ -547,7 +547,7 @@ void BaseCartridge::InitCoprocessor()
 		_coprocessor.reset(new Spc7110(_console, _hasRtc));
 	} else if(_coprocessorType == CoprocessorType::Satellaview) {
 		//Share save file across all .bs files that use the BS-X bios
-		_emu->GetBatteryManager()->Initialize("BsxBios");
+		_emu->GetBatteryManager()->Initialize("BsxBios", "SNES");
 
 		if(!_bsxMemPack) {
 			//Create an empty memory pack if the BIOS was loaded directly (instead of a .bs file)
@@ -615,7 +615,7 @@ void BaseCartridge::MapBsxMemoryPack(MemoryMappings& mm)
 	string code = GetGameCode();
 	if(!_bsxMemPack && code.size() == 4 && code[0] == 'Z' && _cartInfo.DeveloperId == 0x33) {
 		//Game with data pack slot (e.g Sound Novel Tsukuuru, etc.)
-		vector<uint8_t> saveData = _emu->GetBatteryManager()->LoadBattery("SNES", ".bs");
+		vector<uint8_t> saveData = _emu->GetBatteryManager()->LoadBattery(".bs");
 		if(saveData.empty()) {
 			//Make a 1 megabyte flash cartridge by default (use $FF for all bytes)
 			saveData.resize(0x100000, 0xFF);

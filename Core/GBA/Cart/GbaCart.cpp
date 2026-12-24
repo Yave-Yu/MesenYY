@@ -161,11 +161,11 @@ void GbaCart::LoadBattery()
 {
 	if(_saveRam) {
 		uint32_t size = _eeprom ? _eeprom->GetSaveSize() : _saveRamSize;
-		_emu->GetBatteryManager()->LoadBattery("GBA", ".sav", _saveRam, size);
+		_emu->GetBatteryManager()->LoadBattery(".sav", _saveRam, size);
 	}
 
 	if(_rtc) {
-		_rtc->LoadBattery("GBA");
+		_rtc->LoadBattery();
 	}
 }
 
@@ -173,11 +173,11 @@ void GbaCart::SaveBattery()
 {
 	if(_saveRam && (_flash || _eeprom || _saveRamDirty)) {
 		uint32_t size = _eeprom ? _eeprom->GetSaveSize() : _saveRamSize;
-		_emu->GetBatteryManager()->SaveBattery("GBA", ".sav", _saveRam, size);
+		_emu->GetBatteryManager()->SaveBattery(".sav", _saveRam, size);
 	}
 
 	if(_rtc) {
-		_rtc->SaveBattery("GBA");
+		_rtc->SaveBattery();
 	}
 }
 

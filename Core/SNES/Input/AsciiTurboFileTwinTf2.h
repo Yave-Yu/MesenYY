@@ -40,12 +40,12 @@ public:
 	void Init() override
 	{
 		_console->InitializeRam(_data, AsciiTurboFileTwinTf2::FileSize);
-		_emu->GetBatteryManager()->LoadBattery("SNES", ".turbofile.sav", _data, AsciiTurboFileTwinTf2::FileSize);
+		_emu->GetBatteryManager()->LoadBattery(".turbofile.sav", _data, AsciiTurboFileTwinTf2::FileSize);
 	}
 
 	void SaveBattery() override
 	{
-		_emu->GetBatteryManager()->SaveBattery("SNES", ".turbofile.sav", _data, AsciiTurboFileTwinTf2::FileSize);
+		_emu->GetBatteryManager()->SaveBattery(".turbofile.sav", _data, AsciiTurboFileTwinTf2::FileSize);
 	}
 
 	void RefreshStateBuffer() override

@@ -17,24 +17,25 @@ class BatteryManager
 {
 private:
 	string _romName;
+	string _folder;
 	bool _hasBattery = false;
 
 	std::weak_ptr<IBatteryProvider> _provider;
 	std::weak_ptr<IBatteryRecorder> _recorder;
 
-	string GetBasePath(string console, string& extension);
+	string GetBasePath(string& extension);
 
 public:
-	void Initialize(string romName, bool setBatteryFlag = false);
+	void Initialize(string romName, string folder, bool setBatteryFlag = false);
 
 	bool HasBattery() { return _hasBattery; }
 
 	void SetBatteryProvider(shared_ptr<IBatteryProvider> provider);
 	void SetBatteryRecorder(shared_ptr<IBatteryRecorder> recorder);
 
-	void SaveBattery(string console, string extension, uint8_t* data, uint32_t length);
+	void SaveBattery(string extension, uint8_t* data, uint32_t length);
 
-	vector<uint8_t> LoadBattery(string console, string extension);
-	void LoadBattery(string console, string extension, uint8_t* data, uint32_t length);
-	uint32_t GetBatteryFileSize(string console, string extension);
+	vector<uint8_t> LoadBattery(string extension);
+	void LoadBattery(string extension, uint8_t* data, uint32_t length);
+	uint32_t GetBatteryFileSize(string extension);
 };

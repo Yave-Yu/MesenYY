@@ -305,9 +305,9 @@ void S3511ARtc::UpdateTime()
 	_lastUpdateTime = currentTime;
 }
 
-void S3511ARtc::LoadBattery(string console)
+void S3511ARtc::LoadBattery()
 {
-	vector<uint8_t> rtcData = _emu->GetBatteryManager()->LoadBattery(console, ".rtc");
+	vector<uint8_t> rtcData = _emu->GetBatteryManager()->LoadBattery(".rtc");
 
 	if(rtcData.size() == sizeof(_state) + sizeof(uint64_t)) {
 		_state.Year = rtcData[0];
@@ -332,7 +332,7 @@ void S3511ARtc::LoadBattery(string console)
 	}
 }
 
-void S3511ARtc::SaveBattery(string console)
+void S3511ARtc::SaveBattery()
 {
 	vector<uint8_t> rtcData;
 
@@ -355,7 +355,7 @@ void S3511ARtc::SaveBattery(string console)
 		time <<= 8;
 	}
 
-	_emu->GetBatteryManager()->SaveBattery(console, ".rtc", rtcData.data(), (uint32_t)rtcData.size());
+	_emu->GetBatteryManager()->SaveBattery(".rtc", rtcData.data(), (uint32_t)rtcData.size());
 }
 
 void S3511ARtc::Serialize(Serializer& s)

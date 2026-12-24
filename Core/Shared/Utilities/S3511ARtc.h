@@ -75,8 +75,8 @@ protected:
 public:
 	S3511ARtc(Emulator* emu);
 
-	void LoadBattery(string console);
-	void SaveBattery(string console);
+	void LoadBattery();
+	void SaveBattery();
 
 	void Serialize(Serializer& s) override;
 };

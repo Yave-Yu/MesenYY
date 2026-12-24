@@ -27,7 +27,7 @@ namespace Mesen.Config
 
 		public static GameConfig LoadGameConfig(RomInfo romInfo)
 		{
-			string path = Path.Combine(ConfigManager.GameConfigFolder, romInfo.GetRomName() + ".json");
+			string path = FolderHelper.GetGameFilePath(ConfigManager.GameConfigFolder, romInfo, ".json");
 			GameConfig? cfg;
 			if(File.Exists(path)) {
 				string? fileData = FileHelper.ReadAllText(path);
@@ -48,8 +48,7 @@ namespace Mesen.Config
 
 		public void Save()
 		{
-			string romName = MainWindowViewModel.Instance.RomInfo.GetRomName();
-			string path = Path.Combine(ConfigManager.GameConfigFolder, romName + ".json");
+			string path = FolderHelper.GetGameFilePath(ConfigManager.GameConfigFolder, MainWindowViewModel.Instance.RomInfo, ".json");
 			FileHelper.WriteAllText(path, JsonSerializer.Serialize(this, typeof(GameConfig), MesenSerializerContext.Default));
 		}
 	}
