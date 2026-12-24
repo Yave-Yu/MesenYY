@@ -528,7 +528,7 @@ bool SnesPpu::ProcessEndOfScanline(uint16_t& hClock)
 
 void SnesPpu::ProcessRunAheadFrameStart()
 {
-	if(_state.Scanline >= _vblankStartScanline) {
+	if(_scanline >= _vblankStartScanline) {
 		//If the run ahead frame starts during vblank (which it normally should,
 		//except if long DMAs were started before vblank and ended after vblank),
 		//skip rendering for this frame
