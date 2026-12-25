@@ -43,8 +43,7 @@ namespace Mesen.Utilities
 
 		public static string GetGameFilePath(string folder, RomInfo romInfo, string fileExt)
 		{
-			string romName = romInfo.GetRomName(true);
-			string path = Path.Combine(folder, GetConsoleName(Path.GetExtension(romName)), romName + fileExt);
+			string path = Path.Combine(folder, GetConsoleName(Path.GetExtension(romInfo.GetRomName(true))), romInfo.GetRomName(false) + fileExt);
 			string oldPath = Path.Combine(folder, romInfo.GetRomName(false) + fileExt);
 
 			if(!File.Exists(path) && File.Exists(oldPath)) {
@@ -75,7 +74,7 @@ namespace Mesen.Utilities
 
 		public static string GetRecentGamePath(RomInfo romInfo)
 		{
-			return Path.Combine(ConfigManager.RecentGamesFolder, romInfo.GetRomName(true) + ".rgd");
+			return Path.Combine(ConfigManager.RecentGamesFolder, romInfo.GetRomName(false) + ".rgd");
 		}
 
 		public static bool IsArchiveFile(string path)

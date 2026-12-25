@@ -283,7 +283,7 @@ void SaveStateManager::SaveRecentGame(string romName, string romPath, string pat
 	}
 
 	string romFilename = FolderUtilities::GetFilename(_emu->GetRomInfo().RomFile.GetFileName(), true);
-	string filename = FolderUtilities::GetFilename(romFilename, false) + FolderUtilities::GetExtension(romFilename) + ".rgd";
+	string filename = FolderUtilities::GetFilename(romFilename, false) + ".rgd";
 	ZipWriter writer;
 	writer.Initialize(FolderUtilities::CombinePath(FolderUtilities::GetRecentGamesFolder(), filename));
 
