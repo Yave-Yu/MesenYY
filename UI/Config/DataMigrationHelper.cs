@@ -74,10 +74,9 @@ public static partial class DataMigrationHelper
 				continue;
 			}
 
-			string extension = GetConsoleInfo(romName).Extension;
 			string name = Path.GetFileNameWithoutExtension(file);
 			if(!name.EndsWith(extension, StringComparison.OrdinalIgnoreCase)) {
-				MoveFile(file, Path.Combine(ConfigManager.RecentGamesFolder, name + extension + ".rgd"));
+				MoveFile(file, Path.Combine(ConfigManager.RecentGamesFolder, name + ".rgd"));
 			}
 		}
 	}

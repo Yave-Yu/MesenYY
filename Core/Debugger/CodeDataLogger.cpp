@@ -102,15 +102,14 @@ string CodeDataLogger::GetCdlFilePath(string romName)
 	romName = FolderUtilities::GetFilename(romName, true);
 	string ext = FolderUtilities::GetExtension(romName);
 	string baseName = FolderUtilities::GetFilename(romName, false);
-	string oldFilename = baseName + ".cdl";
-	string newFilename = baseName + ext + ".cdl";
+	string filename = baseName + ".cdl";
 
 	string folder = FolderUtilities::GetDebuggerFolder();
-	string cdlFile = FolderUtilities::CombinePath(folder, FolderUtilities::CombinePath(RomInfo::GetConsoleName(ext), newFilename));
+	string cdlFile = FolderUtilities::CombinePath(folder, FolderUtilities::CombinePath(RomInfo::GetConsoleName(ext), filename));
 
 	if(!((VirtualFile)cdlFile).IsValid()) {
 		//Move the old CDL file to its new path/name if found
-		string oldPath = FolderUtilities::CombinePath(folder, oldFilename);
+		string oldPath = FolderUtilities::CombinePath(folder, filename);
 		if(((VirtualFile)oldPath).IsValid() && !FolderUtilities::RenamePath(oldPath, cdlFile)) {
 			//Couldn't move the file, keep using the old path
 			return oldPath;
