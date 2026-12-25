@@ -255,6 +255,7 @@ private:
 	template<typename T> void SCAS();
 
 	void Undefined();
+	void UndefinedF1();
 	void Wait();
 	void Halt();
 
