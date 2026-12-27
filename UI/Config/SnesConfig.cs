@@ -38,7 +38,7 @@ namespace Mesen.Config
 		[ObservableProperty] public partial bool HideBgLayer3 { get; set; } = false;
 		[ObservableProperty] public partial bool HideBgLayer4 { get; set; } = false;
 		[ObservableProperty] public partial bool HideSprites { get; set; } = false;
-		[ObservableProperty] public partial bool DisableFrameSkipping { get; set; } = false;
+		[ObservableProperty] public partial bool DisableFrameSkipping { get; set; } = true;
 		[ObservableProperty] public partial bool ForceFixedResolution { get; set; } = false;
 
 		[ObservableProperty] public partial OverscanConfig Overscan { get; set; } = new() { Top = 7, Bottom = 8 };

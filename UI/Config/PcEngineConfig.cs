@@ -48,7 +48,7 @@ namespace Mesen.Config
 		[ObservableProperty] public partial bool DisableSpritesVdc2 { get; set; } = false;
 		[ObservableProperty] public partial bool DisableBackground { get; set; } = false;
 		[ObservableProperty] public partial bool DisableBackgroundVdc2 { get; set; } = false;
-		[ObservableProperty] public partial bool DisableFrameSkipping { get; set; } = false;
+		[ObservableProperty] public partial bool DisableFrameSkipping { get; set; } = true;
 		[ObservableProperty] public partial bool ForceFixedResolution { get; set; } = false;
 
 		[ObservableProperty] public partial OverscanConfig Overscan { get; set; } = new() { Top = 3, Left = 18, Right = 18 };

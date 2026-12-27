@@ -12,7 +12,7 @@ namespace Mesen.Config
 		[ObservableProperty] public partial ControllerConfig Controller { get; set; } = new();
 
 		[ObservableProperty] public partial bool SkipBootScreen { get; set; } = false;
-		[ObservableProperty] public partial bool DisableFrameSkipping { get; set; } = false;
+		[ObservableProperty] public partial bool DisableFrameSkipping { get; set; } = true;
 		[ObservableProperty] public partial bool BlendFrames { get; set; } = false;
 		[ObservableProperty] public partial bool GbaAdjustColors { get; set; } = false;
 
