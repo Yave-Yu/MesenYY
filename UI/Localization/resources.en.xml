@@ -2996,10 +2996,10 @@ E
 			<Value ID="Mode7DirectColor">Mode 7 - Direct Color</Value>
 			<Value ID="Mode7ExtBg">Mode 7 - ExtBG</Value>
 			<Valid ID="PceSpriteBpp4">4 BPP (sprites)</Valid>
-			<Valid ID="PceSpriteBpp2Sp01">2 BPP (sprites - SP01)</Valid>
-			<Valid ID="PceSpriteBpp2Sp23">2 BPP (sprites - SP23)</Valid>
-			<Valid ID="PceBackgroundBpp2Cg0">2 BPP (background - CG0)</Valid>
-			<Valid ID="PceBackgroundBpp2Cg1">2 BPP (background - CG1)</Valid>
+			<Valid ID="PceSpriteBpp2Sp01">2 BPP (spr - SP01)</Valid>
+			<Valid ID="PceSpriteBpp2Sp23">2 BPP (spr - SP23)</Valid>
+			<Valid ID="PceBackgroundBpp2Cg0">2 BPP (BG - CG0)</Valid>
+			<Valid ID="PceBackgroundBpp2Cg1">2 BPP (BG - CG1)</Valid>
 			<Value ID="SmsBpp4">4 BPP</Value>
 			<Value ID="SmsSgBpp1">1 BPP</Value>
 			<Value ID="GbaBpp4">4 BPP</Value>

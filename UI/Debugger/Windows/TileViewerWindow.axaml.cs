@@ -47,16 +47,6 @@ namespace Mesen.Debugger.Windows
 			wnd.GetControl<ScrollPictureViewer>("picViewer").ScrollToSelection();
 		}
 
-		protected override void OnOpened(EventArgs e)
-		{
-			base.OnOpened(e);
-			if(Design.IsDesignMode) {
-				return;
-			}
-
-			_model.RefreshData();
-		}
-
 		protected override void OnClosing(WindowClosingEventArgs e)
 		{
 			base.OnClosing(e);
