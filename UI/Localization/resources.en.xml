@@ -528,7 +528,7 @@
 		</Form>
 		
 		<Form ID="PaletteConfig">
-			<Control ID="btnSelectPalette">Load preset palette...</Control>
+			<Control ID="btnSelectPalette">Load palette preset...</Control>
 			<Control ID="btnExportPalette">Export palette</Control>
 			<Control ID="btnLoadPalFile">Load palette file</Control>
 		</Form>

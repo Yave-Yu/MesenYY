@@ -528,7 +528,7 @@
 		</Form>
 		
 		<Form ID="PaletteConfig">
-			<Control ID="btnSelectPalette">加载预设调色板…</Control>
+			<Control ID="btnSelectPalette">加载预设…</Control>
 			<Control ID="btnExportPalette">导出调色板</Control>
 			<Control ID="btnLoadPalFile">导入调色板</Control>
 		</Form>

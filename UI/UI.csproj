@@ -10,7 +10,7 @@
     <StartupObject>Mesen.Program</StartupObject>
     <Version>2.2.1</Version>
     <FileVersion>2.2.1</FileVersion>
-    <Copyright>© 2014-2026 Sour   © 2026 Yave Yu</Copyright>
+    <Copyright>© 2014-2027 Sour   © 2027 Yave Yu</Copyright>
   </PropertyGroup>
 	<PropertyGroup>
 		<!-- This security feature is new in .NET 9 and can decrease performance by around 10% when enabled -->
